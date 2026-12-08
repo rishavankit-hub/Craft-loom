@@ -1,0 +1,6 @@
+{
+  "name": "Dry & Earn — Solar-Dried Farm Marketplace",
+  "description": "Direct-to-consumer marketplace connecting women farmers and solar-drying SHGs in Ranchi with local households, kitchens, and craft buyers, featuring direct listings and integrated secure payment processing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

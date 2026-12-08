@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Default Theme: Artisan Prism — Vibrant Colourful Art Studio Light */
+:root {
+  color-scheme: light;
+  --bg-canvas: #FFFBF7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F5F0FF;
+  --bg-elevated: #ECE3FF;
+  --border-subtle: #E7DCF7;
+  --border-strong: #C9B5EC;
+
+  --text-primary: #1B1333;
+  --text-secondary: #4D426B;
+  --text-muted: #6B5F8A;
+
+  --accent: #6D28D9;
+  --accent-hover: #5B21B6;
+  --accent-ink: #FFFFFF;
+  --accent-text: #6D28D9;
+
+  --pop: #E11D48;
+  --pop-hover: #BE123C;
+  --pop-ink: #FFFFFF;
+  --pop-text: #BE123C;
+
+  --verified: #0D9488;
+  --verified-text: #0F766E;
+  --star-fill: #F59E0B;
+  --star-text: #B45309;
+
+  --solid: #2E1065;
+  --solid-hover: #3B0764;
+  --solid-ink: #FFFFFF;
+
+  --positive: #059669;
+  --positive-ink: #FFFFFF;
+  --danger-bg: #FFF1F2;
+  --danger-border: #FDA4AF;
+  --danger-text: #BE123C;
+
+  --hero-bg: #FFF9FB;
+  --hero-strip-bg: #FFFFFF;
+  --hero-border: #E7DCF7;
+  --hero-text: #1B1333;
+  --hero-subtext: #4D426B;
+  --hero-muted: #6B5F8A;
+  --hero-accent: #6D28D9;
+}
+
+/* Alternate Theme: Midnight Prism — Vibrant Colourful Studio Dark */
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #120E21;
+  --bg-surface: #1A1430;
+  --bg-subtle: #241C42;
+  --bg-elevated: #2F2554;
+  --border-subtle: #312657;
+  --border-strong: #4A3B7D;
+
+  --text-primary: #FAF7FF;
+  --text-secondary: #CFC5EA;
+  --text-muted: #9E92C2;
+
+  --accent: #A78BFA;
+  --accent-hover: #C4B5FD;
+  --accent-ink: #120B24;
+  --accent-text: #C4B5FD;
+
+  --pop: #FB7185;
+  --pop-hover: #FDA4AF;
+  --pop-ink: #24070F;
+  --pop-text: #FDA4AF;
+
+  --verified: #2DD4BF;
+  --verified-text: #5EEAD4;
+  --star-fill: #FBBF24;
+  --star-text: #FCD34D;
+
+  --solid: #F5F3FF;
+  --solid-hover: #EDE9FE;
+  --solid-ink: #170F2E;
+
+  --positive: #34D399;
+  --positive-ink: #072219;
+  --danger-bg: #31121D;
+  --danger-border: #9F1239;
+  --danger-text: #FDA4AF;
+
+  --hero-bg: #151029;
+  --hero-strip-bg: #1A1430;
+  --hero-border: #312657;
+  --hero-text: #FAF7FF;
+  --hero-subtext: #CFC5EA;
+  --hero-muted: #9E92C2;
+  --hero-accent: #C4B5FD;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    letter-spacing: 0.008em;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--pop);
+    color: var(--pop-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Colourful Artisan Prism Hero Backdrop */
+.prism-hero-surface {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(251, 113, 133, 0.16), transparent 42%),
+    radial-gradient(circle at 52% 8%, rgba(139, 92, 246, 0.14), transparent 44%),
+    radial-gradient(circle at 88% 76%, rgba(20, 184, 166, 0.16), transparent 46%),
+    radial-gradient(circle at 30% 90%, rgba(245, 158, 11, 0.12), transparent 42%);
+}
+
+html.dark .prism-hero-surface {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(244, 63, 94, 0.18), transparent 42%),
+    radial-gradient(circle at 52% 8%, rgba(139, 92, 246, 0.2), transparent 44%),
+    radial-gradient(circle at 88% 76%, rgba(20, 184, 166, 0.16), transparent 46%),
+    radial-gradient(circle at 30% 90%, rgba(245, 158, 11, 0.11), transparent 42%);
+}
+
+.prism-gradient-text {
+  background: linear-gradient(95deg, #6D28D9 0%, #E11D48 52%, #EA580C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.dark .prism-gradient-text {
+  background: linear-gradient(95deg, #C4B5FD 0%, #FB7185 52%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.prism-ribbon {
+  background: linear-gradient(90deg, #6D28D9 0%, #E11D48 34%, #F59E0B 68%, #0D9488 100%);
+}
+
+.prism-ai-surface {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(109, 40, 217, 0.08), transparent 48%),
+    radial-gradient(circle at 100% 100%, rgba(13, 148, 136, 0.08), transparent 48%);
+}
+
+html.dark .prism-ai-surface {
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(167, 139, 250, 0.13), transparent 48%),
+    radial-gradient(circle at 100% 100%, rgba(45, 212, 191, 0.11), transparent 48%);
+}
+
+.soothing-card {
+  box-shadow: 0 2px 8px -2px rgba(46, 16, 101, 0.06);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.soothing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgba(109, 40, 217, 0.18);
+  border-color: var(--border-strong);
+}
+
+html.dark .soothing-card:hover {
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.soothing-hero-frame {
+  box-shadow: 0 20px 44px -18px rgba(109, 40, 217, 0.24);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+}
+
+.soothing-hero-frame:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 54px -18px rgba(225, 29, 72, 0.25);
+}
+
+.soothing-btn {
+  transition:
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.soothing-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.soothing-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
